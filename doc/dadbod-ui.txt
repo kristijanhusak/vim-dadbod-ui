@@ -366,7 +366,7 @@ ic
 
 					      *<Plug>(DBUI_SaveQuery)*
 <Plug>(DBUI_SaveQuery)
-		This mapping is used in `sql` files to save the query in
+		This mapping saves the current query in
 		`g:db_ui_save_location` for later use, since all queries are
 		written to temp folder by default. Once saved, it will be
 		available in the connection tree under `Saved queries` .
@@ -375,7 +375,7 @@ ic
 
 					      *<Plug>(DBUI_ExecuteQuery)*
 <Plug>(DBUI_ExecuteQuery)
-		Execute query in sql buffer. Supports normal and visual mode.
+		Execute a query in a DBUI query buffer. Supports normal and visual mode.
 		Normal mode executes all content in a file, where visual mode
 		executes only the selected content.
 
@@ -664,6 +664,13 @@ g:db_ui_disable_mappings_javascript
 		Note that these mappings are set only when buffer is created
 		with vim-dadbod-ui, to not interfere with default javascript
 		behavior.
+
+		Default value: `0`
+
+					      *g:db_ui_disable_mappings_jq*
+g:db_ui_disable_mappings_jq
+		Set to `1` to disable default mappings in jq query buffers
+		opened by vim-dadbod-ui.
 
 		Default value: `0`
 
