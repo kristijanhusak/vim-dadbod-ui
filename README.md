@@ -283,10 +283,11 @@ These are the default mappings for `dbui` drawer:
 * A - Add connection (`<Plug>(DBUI_AddConnection)`)
 * H - Toggle database details (`<Plug>(DBUI_ToggleDetails)`)
 
-For queries, filetype is automatically set to `sql`. Also, two mappings is added for the `sql` filetype:
+Dadbod UI chooses the query buffer filetype from the database adapter. SQL, MongoDB JavaScript, and jq query buffers use the following default mappings.
 
 * \<Leader>W - Permanently save query for later use (`<Plug>(DBUI_SaveQuery)`)
 * \<Leader>E - Edit bind parameters (`<Plug>(DBUI_EditBindParameters)`)
+* \<Leader>S - Execute the query or the visual selection (`<Plug>(DBUI_ExecuteQuery)`)
 
 Any of these mappings can be overridden:
 ```vimL
@@ -300,6 +301,7 @@ let g:db_ui_disable_mappings_dbui = 1  " Disable mappings in DBUI drawer
 let g:db_ui_disable_mappings_dbout = 1 " Disable mappings in DB output
 let g:db_ui_disable_mappings_sql = 1   " Disable mappings in SQL buffers
 let g:db_ui_disable_mappings_javascript = 1   " Disable mappings in Javascript buffers (for Mongodb)
+let g:db_ui_disable_mappings_jq = 1   " Disable mappings in jq query buffers
 ```
 
 ## Toggle showing postgres views in the drawer
