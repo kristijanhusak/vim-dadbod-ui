@@ -581,7 +581,9 @@ endfunction
 
 function! s:drawer.load_saved_queries(db) abort
   if !empty(a:db.save_path)
-    let a:db.saved_queries.list = split(glob(printf('%s/*', a:db.save_path)), "\n")
+    " Connection name can contain [], which glob() reads as a character class
+    let save_path = substitute(a:db.save_path, '\[', '[[]', 'g')
+    let a:db.saved_queries.list = split(glob(printf('%s/*', save_path)), "\n")
   endif
 endfunction
 
