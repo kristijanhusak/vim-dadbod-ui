@@ -115,7 +115,7 @@ function s:query.open_buffer(db, buffer_name, edit_action, ...)
     endif
   endif
 
-  silent! exe a:edit_action.' '.a:buffer_name
+  silent! exe a:edit_action.' '.fnameescape(a:buffer_name)
   call self.setup_buffer(a:db, opts, a:buffer_name, was_single_win)
 
   if empty(table)
@@ -385,7 +385,7 @@ function! s:query.save_query() abort
       throw 'That file already exists. Please choose another name.'
     endif
 
-    exe 'write '.full_name
+    exe 'write '.fnameescape(full_name)
     call self.drawer.render({ 'queries': 1 })
     call self.open_buffer(db, full_name, 'edit')
   catch /.*/
